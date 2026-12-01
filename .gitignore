@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+*.egg-info/
+.env
+.env.local
+.tokens.env
+.wrangler/
+worker/node_modules/
+worker/dist/
+*.log

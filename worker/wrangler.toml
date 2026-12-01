@@ -1,0 +1,29 @@
+# Servidor de licencias de GHL Pro MCP.
+# Despliegue paso a paso: README.md.
+name = "ghlpro-licen"
+main = "src/index.ts"
+compatibility_date = "2026-10-01" # subela cuando actualices wrangler
+workers_dev = true
+
+# Base de datos D1 (plan gratuito). El id NO se puede adivinar:
+# se obtiene con "wrangler d1 create ghlpro-licen" y se pega aqui.
+# El de abajo es un RELLENO: con el, "wrangler deploy" falla a proposito.
+[[d1_databases]]
+binding = "DB"
+database_name = "ghlpro-licen"
+database_id = "c6e122c2-dca8-49cd-ae01-18f15b56ccd3"
+
+[vars]
+# Puntos de IA de una licencia nueva (1 punto = 1 instalacion de IA, no un ordenador).
+MAX_PUNTOS_DEFECTO = "3"
+
+# ---------------------------------------------------------------------------
+# SECRETOS: NUNCA se escriben en este archivo. Se cargan con "wrangler secret put":
+#
+#   wrangler secret put SIGNING_KEY_HEX       # semilla Ed25519, 32 bytes en hex (64 caracteres)
+#   wrangler secret put ADMIN_TOKEN           # token de administracion (cadena larga aleatoria)
+#   wrangler secret put COMPRAS_HMAC_SECRET   # secreto compartido con la tienda para /v1/compras
+#   wrangler secret put CLAVE_CIFRADO_KEY     # clave AES-GCM, 32 bytes en hex (64 caracteres)
+#
+# Cualquier valor escrito aqui acaba en el repositorio y deja de ser secreto.
+# ---------------------------------------------------------------------------

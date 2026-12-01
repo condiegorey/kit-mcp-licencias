@@ -1,0 +1,24 @@
+{
+  "name": "ghlpro-licen",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Servidor de licencias (3 puntos de IA; prueba de 3 días o permanente) para GHL Pro MCP: Cloudflare Workers + D1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "selftest": "node scripts/selftest.mjs",
+    "clave": "node scripts/clave.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "selftest:trial": "node scripts/selftest-trial.mjs"
+  },
+  "dependencies": {
+    "@noble/ed25519": "^3.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

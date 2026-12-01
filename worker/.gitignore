@@ -1,0 +1,6 @@
+# Dependencias y estado local de wrangler: no se comitean.
+node_modules/
+.wrangler/
+
+# Temporales de verificación (no forman parte del producto).
+*.tmp.mjs
