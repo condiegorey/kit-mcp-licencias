@@ -30,6 +30,10 @@ kit-mcp-licencias/
 - **Servidor de licencias**: emitir, listar, buscar, revocar, liberar y estadisticas.
 - **Pruebas del candado**: firma valida, manipulacion rechazada, caducidad.
 
+## Paso a paso ordenado (el documento maestro)
+
+Todo el proceso, **en orden y con una verificacion en cada paso**: [PASOS.md](./PASOS.md). Esta escrito para que lo siga una persona y para que una IA lo ejecute (ver [INSTALAR.md](./INSTALAR.md)).
+
 ## Empezar en 10 minutos
 
 1. `python scripts/generar-claves-licencia.py` (te da la semilla y la clave publica).

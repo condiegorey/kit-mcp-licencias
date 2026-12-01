@@ -1,17 +1,17 @@
-# Servidor de licencias de GHL Pro MCP.
+# Servidor de licencias de tu MCP.
 # Despliegue paso a paso: README.md.
-name = "ghlpro-licen"
+name = "licencias"
 main = "src/index.ts"
 compatibility_date = "2026-10-01" # subela cuando actualices wrangler
 workers_dev = true
 
 # Base de datos D1 (plan gratuito). El id NO se puede adivinar:
-# se obtiene con "wrangler d1 create ghlpro-licen" y se pega aqui.
+# se obtiene con "wrangler d1 create licencias" y se pega aqui.
 # El de abajo es un RELLENO: con el, "wrangler deploy" falla a proposito.
 [[d1_databases]]
 binding = "DB"
-database_name = "ghlpro-licen"
-database_id = "c6e122c2-dca8-49cd-ae01-18f15b56ccd3"
+database_name = "licencias"
+database_id = "RELLENA-ESTO-CON-TU-DATABASE-ID"
 
 [vars]
 # Puntos de IA de una licencia nueva (1 punto = 1 instalacion de IA, no un ordenador).

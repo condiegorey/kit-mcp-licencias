@@ -1,12 +1,12 @@
 # Curso: publicar el MCP y emitir licencias
 
-Mini curso para llevar `ghlpro-licen-mcp` a PyPI, emitir licencias desde el servidor y dejar que un cliente lo instale con un comando. Esta hecho para que **una IA lo ejecute** (los pasos son comandos) y para que una persona lo entienda (cada paso dice que se hace y como comprobarlo).
+Mini curso para llevar `tu-mcp` a PyPI, emitir licencias desde el servidor y dejar que un cliente lo instale con un comando. Esta hecho para que **una IA lo ejecute** (los pasos son comandos) y para que una persona lo entienda (cada paso dice que se hace y como comprobarlo).
 
 ## Las tres piezas
 
 | Pieza | Donde vive | Para que |
 |---|---|---|
-| **El paquete** | PyPI (`ghlpro-licen-mcp`) | Lo que instala el cliente con `uvx`. |
+| **El paquete** | PyPI (`tu-mcp`) | Lo que instala el cliente con `uvx`. |
 | **El servidor de licencias** | Cloudflare Worker + D1 | Emite claves, cuenta los 3 puntos y firma el token. |
 | **El cliente** | Su ordenador | Pega la clave, activa y usa el MCP en Claude, Codex o Cursor. |
 
@@ -22,8 +22,8 @@ Mini curso para llevar `ghlpro-licen-mcp` a PyPI, emitir licencias desde el serv
 
 ## Lo que necesitas tener
 
-- Cuenta de **PyPI** con un token de API (scope: proyecto `ghlpro-licen-mcp`).
-- Cuenta de **Cloudflare** con el Worker `ghlpro-licen` desplegado (si ya lo tienes, solo los secretos).
+- Cuenta de **PyPI** con un token de API (scope: proyecto `tu-mcp`).
+- Cuenta de **Cloudflare** con el Worker `licencias` desplegado (si ya lo tienes, solo los secretos).
 - **uv** instalado (`winget install astral-sh.uv` o el instalador de astral.sh).
 - Node 20+ para el Worker (`wrangler`).
 

@@ -1,6 +1,6 @@
--- Esquema D1 del servidor de licencias (GHL Pro MCP).
+-- Esquema D1 del servidor de licencias (tu MCP).
 -- Aplicar con:
---   wrangler d1 execute ghlpro-licen --remote --file=schema.sql
+--   wrangler d1 execute licencias --remote --file=schema.sql
 -- Es idempotente: se puede volver a ejecutar sin perder datos.
 
 -- Licencias de pago unico y PERMANENTE (sin caducidad, sin cuota, sin renovaciones).

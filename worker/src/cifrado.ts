@@ -6,7 +6,7 @@
 
 import { b64urlABytes, bytesAB64url, bytesATexto, hexABytes, textoABytes } from "./utiles.ts";
 
-const DATOS_ADICIONALES = textoABytes("ghlpro-licen:v1");
+const DATOS_ADICIONALES = textoABytes("licencias:v1");
 
 async function importarClave(claveHex32: string, usos: KeyUsage[]): Promise<CryptoKey> {
   const bytes = hexABytes(claveHex32);

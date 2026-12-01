@@ -1,88 +1,48 @@
-# INSTALAR — para una IA
+# INSTALAR — instrucciones para una IA
 
-Eres el instalador de este kit. Trabajas en el repo `kit-mcp-licencias`. Confirma cada paso en espanol, ejecuta y **verifica** antes de seguir. Si algo falla, detente y muestra el error exacto. No pidas secretos por el chat: se ponen en variables de entorno.
+Eres el instalador de este kit. Tu trabajo es que el usuario termine con **su** paquete en PyPI, **su** servidor de licencias y **su** primera licencia. Al final no queda nada dependiendo de terceros.
 
-## 0. Comprobar
+## Reglas
 
-```powershell
-uv --version
-node --version
-python --version
-```
+- Sigue **`PASOS.md` en orden**. No inventes comandos distintos.
+- Antes de cada paso, di en una frase que vas a hacer y por que.
+- **Verifica** con el comando de verificacion del paso antes de continuar. Si falla, detente y muestra el error exacto.
+- **Nunca pidas credenciales por el chat**: el usuario las pone en su terminal o en `.env.local`.
+- No commitees `.env`, `.tokens.env` ni claves.
+- Pregunta **solo** cuando necesites un dato que no puedes descubrir: nombre del paquete, correo, si quiere permanente o prueba.
 
-Falta `uv`: `winget install astral-sh.uv`.
+## Lo que le preguntas al usuario (y cuando)
 
-## 1. Claves del servidor
+1. **Antes del paso 4**: nombre del paquete (por ejemplo `mi-agente-mcp`) y version (`0.1.0`).
+2. **Antes del paso 6**: correo y nombre para la primera licencia; si es permanente (`Dias 0`) o prueba (`Dias 3`).
+3. **En el paso 3**: el `ADMIN_TOKEN` lo inventa el usuario y lo guarda; tu no lo ves.
 
-```powershell
-python scripts/generar-claves-licencia.py
-```
+## Orden de ejecucion (resumen)
 
-Guarda la SEMILLA para el paso 2 y la PUBLICA para el paso 3.
+| Paso de PASOS.md | Que haces | Verificacion |
+|---|---|---|
+| 1 | Comprobar uv, node, python; PyPI y Cloudflare | Los tres comandos responden |
+| 2 | `python scripts/generar-claves-licencia.py` | Dos hex de 64 caracteres |
+| 3 | Worker: npm install, d1 create, schema, secretos, deploy | `/v1/salud` responde `ok: true` |
+| 4 | Personalizar `pyproject.toml` y `licencia.py` | `python -m compileall -q src` |
+| 5 | Publicar en PyPI | La version nueva se sirve y `uvx ... --help` arranca |
+| 6 | Emitir licencia | La clave sale una vez y aparece en `listar` |
+| 7 | Probar como cliente | `licencia estado`: 1 de 3, tipo correcto |
+| 8 | Probar los 3 puntos y liberar | La cuarta falla y tras liberar entra |
+| 9 | Probar la de 3 dias | `estado` dice prueba y dias restantes |
+| 10 | Entregar checklist | Todo marcado |
 
-## 2. Desplegar el Worker
+## Al terminar
 
-```powershell
-scripts\desplegar-worker.ps1 -PrimeraVez
-```
+Entrega un resumen con:
 
-Pedira `wrangler login`, creara la base D1, copiara el `database_id` en `wrangler.toml` y pedira los secretos: `ADMIN_TOKEN` (inventado, largo), `SIGNING_KEY_HEX` (la SEMILLA del paso 1) y `CLAVE_CIFRADO_KEY` (otra cadena aleatoria). Verificar:
+- URL del Worker y que `/v1/salud` da ok.
+- Nombre y version del paquete en PyPI.
+- Que la primera licencia se emitio (sin mostrar la clave entera si el usuario esta delante).
+- Los comandos que usara el cliente final.
+- Recordatorio: el `ADMIN_TOKEN` y la SEMILLA se guardan fuera del repo; si se pierden, hay que rehacer claves y reemitir.
 
-```powershell
-Invoke-RestMethod "https://TU-WORKER.workers.dev/v1/salud"
-```
+## Si el usuario solo quiere una parte
 
-Debe responder `ok: true`.
-
-## 3. Personalizar el paquete
-
-En `paquete/pyproject.toml`: `name` y `version`. En `paquete/src/plantilla/licencia.py`:
-
-```python
-APP = "tu-paquete"
-API_POR_DEFECTO = "https://TU-WORKER.workers.dev"
-CLAVE_PUBLICA_HEX = "la-publica-del-paso-1"
-```
-
-Renombra la carpeta `src/plantilla` y el `[project.scripts]` si quieres otro nombre. Verifica:
-
-```powershell
-cd paquete
-python -m compileall -q src
-```
-
-## 4. Publicar en PyPI
-
-```powershell
-$env:UV_PUBLISH_TOKEN="pypi-..."
-scripts\publicar-pypi.ps1
-```
-
-Verificar: `uvx --refresh tu-paquete@latest --help`.
-
-## 5. Emitir la primera licencia
-
-```powershell
-$env:ADMIN_TOKEN="..."
-.\scripts\emitir-licencia.ps1 -Api "https://TU-WORKER.workers.dev" -Email "tu@correo" -Nombre "Tu nombre" -Dias 0
-```
-
-Copia la clave. Solo se muestra una vez.
-
-## 6. Probar como cliente
-
-En un equipo limpio (o con `LICENCIA_DIR` a una carpeta vacia):
-
-```powershell
-uvx --refresh tu-paquete@latest licencia activar
-uvx --refresh tu-paquete@latest licencia estado
-```
-
-Debe activar 1 de 3 puntos y mostrar el tipo (permanente o prueba).
-
-## 7. Cerrar
-
-- Confirmar `/v1/admin/licencias` con la licencia emitida.
-- Recordar revocar tokens que ya no se usen.
-- No commitear `.env`, `.tokens.env` ni claves.
+Puede pedir solo el Worker, solo publicar, o solo emitir. Salta al paso correspondiente de `PASOS.md` y no toques lo demas.
 

@@ -1,4 +1,4 @@
-// Servidor de licencias de GHL Pro MCP.
+// Servidor de licencias de tu MCP.
 //
 // Modelo: licencia de PAGO ÚNICO, permanente o de PRUEBA de 3 días. Da derecho a 3 PUNTOS.
 // 1 punto = 1 instalación de IA (una app de IA en un ordenador), no un ordenador:

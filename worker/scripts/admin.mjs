@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// CLI de administración del servidor de licencias (GHL Pro MCP).
+// CLI de administración del servidor de licencias (tu MCP).
 //
 // La URL y el token van SIEMPRE por variables de entorno, nunca por argumento:
 // un argumento acaba en el historial del shell.
 //
-//   LICEN_URL     https://ghlpro-licen.TU-SUBDOMINIO.workers.dev
+//   LICEN_URL     https://licencias.TU-SUBDOMINIO.workers.dev
 //   ADMIN_TOKEN   el mismo valor de "wrangler secret put ADMIN_TOKEN"
 //
 // Uso:
@@ -12,7 +12,7 @@
 //   node scripts/admin.mjs listar
 //   node scripts/admin.mjs buscar --email cliente@ejemplo.com
 //   node scripts/admin.mjs liberar --id <licencia_id> [--huella <huella>]
-//   node scripts/admin.mjs liberar --clave GHLP-XXXX-XXXX-XXXX-XXXX [--huella <huella>]
+//   node scripts/admin.mjs liberar --clave LIC-XXXX-XXXX-XXXX-XXXX [--huella <huella>]
 //   node scripts/admin.mjs revocar --id <licencia_id>
 //   node scripts/admin.mjs estadisticas
 //
@@ -24,7 +24,7 @@ const AYUDA = [
   "  node scripts/admin.mjs listar",
   "  node scripts/admin.mjs buscar --email cliente@ejemplo.com",
   "  node scripts/admin.mjs liberar --id <licencia_id> [--huella <huella>]",
-  "  node scripts/admin.mjs liberar --clave GHLP-XXXX-XXXX-XXXX-XXXX [--huella <huella>]",
+  "  node scripts/admin.mjs liberar --clave LIC-XXXX-XXXX-XXXX-XXXX [--huella <huella>]",
   "  node scripts/admin.mjs revocar --id <licencia_id>",
   "  node scripts/admin.mjs estadisticas",
   "",
@@ -109,7 +109,7 @@ if (!comando || comando === "ayuda" || comando === "--help" || comando === "-h")
 if (!urlBase || !tokenAdmin) {
   console.error("Faltan LICEN_URL o ADMIN_TOKEN en el entorno.");
   console.error("Ejemplo (PowerShell):");
-  console.error('  $env:LICEN_URL="https://ghlpro-licen.TU-SUBDOMINIO.workers.dev"');
+  console.error('  $env:LICEN_URL="https://licencias.TU-SUBDOMINIO.workers.dev"');
   console.error('  $env:ADMIN_TOKEN="..."');
   process.exit(2);
 }

@@ -1,9 +1,9 @@
 {
-  "name": "ghlpro-licen",
+  "name": "licencias",
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Servidor de licencias (3 puntos de IA; prueba de 3 días o permanente) para GHL Pro MCP: Cloudflare Workers + D1",
+  "description": "Servidor de licencias (3 puntos de IA; prueba de 3 días o permanente) para tu MCP: Cloudflare Workers + D1",
   "engines": {
     "node": ">=20"
   },

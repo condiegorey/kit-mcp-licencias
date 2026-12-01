@@ -82,7 +82,7 @@ export function comparacionConstante(a: string, b: string): boolean {
 }
 
 // Normaliza la clave para compararla: minúsculas y fuera todo lo que no sea [a-z0-9].
-// OJO: el prefijo "ghlp" SE QUEDA dentro del hash. Python tiene que hacer lo mismo.
+// OJO: el prefijo "lic" SE QUEDA dentro del hash. Python tiene que hacer lo mismo.
 export function normalizarClave(clave: string): string {
   return clave.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
@@ -98,7 +98,7 @@ export function generarClave(): string {
   for (const byte of bytes) cuerpo += ALFABETO_CLAVE[byte & 31];
   const grupos: string[] = [];
   for (let i = 0; i < LARGO_CLAVE; i += 4) grupos.push(cuerpo.slice(i, i + 4));
-  return "GHLP-" + grupos.join("-");
+  return "LIC-" + grupos.join("-");
 }
 
 export function json(datos: unknown, estado = 200): Response {

@@ -28,8 +28,8 @@ La clave solo se devuelve al emitir: guardala en ese momento.
 ```powershell
 .\scripts\emitir-licencia.ps1 -Api "https://..." -Accion listar
 .\scripts\emitir-licencia.ps1 -Api "https://..." -Accion buscar -Email "cliente@dominio.com"
-.\scripts\emitir-licencia.ps1 -Api "https://..." -Accion revocar -IdOClave "GHLP-..."
-.\scripts\emitir-licencia.ps1 -Api "https://..." -Accion liberar -IdOClave "GHLP-..."
+.\scripts\emitir-licencia.ps1 -Api "https://..." -Accion revocar -IdOClave "LIC-..."
+.\scripts\emitir-licencia.ps1 -Api "https://..." -Accion liberar -IdOClave "LIC-..."
 ```
 
 ## La API por dentro

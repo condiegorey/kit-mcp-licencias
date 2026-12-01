@@ -13,7 +13,7 @@ import { manejarPeticion } from "../src/index.ts";
 import { hashClave } from "../src/utiles.ts";
 
 const semilla = randomBytes(32).toString("hex");
-const clave = "GHLP-ABCD-EFGH-JKLM-NPQR";
+const clave = "LIC-ABCD-EFGH-JKLM-NPQR";
 const huellaA = "a".repeat(64);
 const huellaB = "b".repeat(64);
 

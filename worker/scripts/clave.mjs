@@ -17,7 +17,7 @@ import * as ed from "@noble/ed25519";
 const semilla = new Uint8Array(randomBytes(32));
 const publica = await ed.getPublicKeyAsync(semilla);
 
-const mensaje = new TextEncoder().encode("ghlpro-licen:sanity");
+const mensaje = new TextEncoder().encode("licencias:sanity");
 const firma = await ed.signAsync(mensaje, semilla);
 if (!(await ed.verifyAsync(firma, mensaje, publica))) {
   console.error("ERROR: el par generado no firma/verifica. NO lo uses.");
@@ -37,7 +37,7 @@ console.log("   y pega esta línea cuando la pida:");
 console.log("");
 console.log("SIGNING_KEY_HEX=" + semillaHex);
 console.log("");
-console.log("2) CLAVE PÚBLICA. Pégala en src/ghlpro_licen_mcp/licencia/firma.py:");
+console.log("2) CLAVE PÚBLICA. Pégala en paquete/src/plantilla/licencia.py:");
 console.log("");
 console.log('PUBLIC_KEY_B64 = "' + publicaBase64 + '"');
 console.log("");

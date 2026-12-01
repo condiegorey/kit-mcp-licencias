@@ -12,7 +12,7 @@ Windows: `winget install astral-sh.uv`. macOS/Linux: `curl -LsSf https://astral.
 uvx --refresh mi-mcp@latest licencia activar
 ```
 
-Pide la clave (`GHLP-...`). Al terminar dice puntos usados, libres y dias restantes.
+Pide la clave (`LIC-...`). Al terminar dice puntos usados, libres y dias restantes.
 
 ## 3. Anadir el MCP a su IA
 

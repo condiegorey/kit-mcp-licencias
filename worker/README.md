@@ -1,7 +1,7 @@
-# Servidor de licencias · GHL Pro MCP
+# Servidor de licencias · tu MCP
 
 Worker de Cloudflare (TypeScript) + D1 que emite y administra las **licencias de pago
-único y permanente** del producto GHL Pro MCP.
+único y permanente** del producto tu MCP.
 
 El paquete Python **no llama a este servidor para funcionar**: pide un token una vez, lo
 firma este Worker con Ed25519 y el paquete lo verifica **sin conexión** a partir de ese
@@ -27,7 +27,7 @@ usar una licencia y en qué ordenadores.
   - DSH en el PC C = 1 punto.
   - Las mismas tres IA en el MISMO PC = **3 puntos** también.
 - La huella la calcula el paquete Python:
-  `sha256("ghlpro:v2:" + huella_maquina + ":" + cliente + ":" + plataforma)`.
+  `sha256("kit:v2:" + huella_maquina + ":" + cliente + ":" + plataforma)`.
   Este Worker la trata como **opaca y única**: no la interpreta ni la reconstruye.
 - Al **liberar** un punto, el asiento queda libre **al instante** para otra IA.
 
@@ -65,7 +65,7 @@ worker/
 - Una cuenta de **Cloudflare** (el plan gratuito de Workers y D1 sobra).
 - `wrangler` instalado como comando global.
 - La clave pública que genere el paso 4 se pega en el paquete Python, en
-  `src/ghlpro_licen_mcp/licencia/firma.py`.
+  `paquete/src/plantilla/licencia.py`.
 
 ---
 
@@ -87,7 +87,7 @@ falta repetirlo.
 ### 2. Crea la base de datos D1
 
 ```bash
-wrangler d1 create ghlpro-licen
+wrangler d1 create licencias
 ```
 
 La respuesta trae un `database_id` (un UUID). **Cópialo** y pégalo en
@@ -96,7 +96,7 @@ La respuesta trae un `database_id` (un UUID). **Cópialo** y pégalo en
 ```toml
 [[d1_databases]]
 binding = "DB"
-database_name = "ghlpro-licen"
+database_name = "licencias"
 database_id = "PEGA-AQUI-EL-UUID-QUE-HA-DEVUELTO"
 ```
 
@@ -106,7 +106,7 @@ propósito, para que no se despliegue contra una base que no existe.
 ### 3. Aplica el esquema
 
 ```bash
-wrangler d1 execute ghlpro-licen --remote --file=schema.sql
+wrangler d1 execute licencias --remote --file=schema.sql
 ```
 
 `--remote` es la base de producción. **Sin `--remote` se aplica a la base
@@ -119,7 +119,7 @@ perder datos.
 creada: aplica **una vez** la migración de la prueba, **antes** de desplegar el Worker:
 
 ```bash
-wrangler d1 execute ghlpro-licen --remote --file=migraciones/001-prueba.sql
+wrangler d1 execute licencias --remote --file=migraciones/001-prueba.sql
 ```
 
 Si se repite, SQLite responde «duplicate column name» y no cambia nada.
@@ -169,7 +169,7 @@ wrangler deploy
 ```
 
 Anota la URL que imprime, del estilo
-`https://ghlpro-licen.TU-SUBDOMINIO.workers.dev`.
+`https://licencias.TU-SUBDOMINIO.workers.dev`.
 
 Si cambias de cuenta o de proyecto, actualiza `compatibility_date` en
 `wrangler.toml` a una fecha reciente y vuelve a desplegar.
@@ -177,7 +177,7 @@ Si cambias de cuenta o de proyecto, actualiza `compatibility_date` en
 ### 7. Comprueba que está vivo
 
 ```bash
-curl https://ghlpro-licen.TU-SUBDOMINIO.workers.dev/v1/salud
+curl https://licencias.TU-SUBDOMINIO.workers.dev/v1/salud
 ```
 
 Respuesta esperada:
@@ -191,7 +191,7 @@ Respuesta esperada:
 PowerShell:
 
 ```powershell
-$env:LICEN_URL="https://ghlpro-licen.TU-SUBDOMINIO.workers.dev"
+$env:LICEN_URL="https://licencias.TU-SUBDOMINIO.workers.dev"
 $env:ADMIN_TOKEN="el-valor-que-cargaste-en-el-paso-5"
 node scripts/admin.mjs emitir --email cliente@ejemplo.com --nombre "Cliente" --notas "primera licencia"
 ```
@@ -199,7 +199,7 @@ node scripts/admin.mjs emitir --email cliente@ejemplo.com --nombre "Cliente" --n
 En bash/zsh:
 
 ```bash
-export LICEN_URL="https://ghlpro-licen.TU-SUBDOMINIO.workers.dev"
+export LICEN_URL="https://licencias.TU-SUBDOMINIO.workers.dev"
 export ADMIN_TOKEN="el-valor-que-cargaste-en-el-paso-5"
 node scripts/admin.mjs emitir --email cliente@ejemplo.com --nombre "Cliente" --notas "primera licencia"
 ```
@@ -207,7 +207,7 @@ node scripts/admin.mjs emitir --email cliente@ejemplo.com --nombre "Cliente" --n
 La respuesta trae la clave en claro:
 
 ```json
-{"ok":true,"clave":"GHLP-XXXX-XXXX-XXXX-XXXX"}
+{"ok":true,"clave":"LIC-XXXX-XXXX-XXXX-XXXX"}
 ```
 
 **Guárdala y entrégasela al cliente en ese momento.** `/v1/admin/licencias` no
@@ -220,7 +220,7 @@ acaba en el historial y el token deja de ser secreto.
 
 ### 9. Pega la clave pública en el paquete Python
 
-En `src/ghlpro_licen_mcp/licencia/firma.py`, sustituye la constante vacía por la
+En `paquete/src/plantilla/licencia.py`, sustituye la constante vacía por la
 clave que imprimió el paso 4:
 
 ```python
@@ -260,7 +260,7 @@ Todas las rutas comprueban `licencias.activa = 1`: una licencia revocada respond
 Petición:
 
 ```json
-{"clave":"GHLP-XXXX-XXXX-XXXX-XXXX","huella":"<sha256 hex de 64 caracteres>","cliente":"claude","so":"win32","version":"0.3.0"}
+{"clave":"LIC-XXXX-XXXX-XXXX-XXXX","huella":"<sha256 hex de 64 caracteres>","cliente":"claude","so":"win32","version":"0.3.0"}
 ```
 
 - `clave` y `huella` son obligatorios. `cliente`, `so` y
@@ -316,7 +316,7 @@ huella).
 ### POST /v1/liberar
 
 ```json
-{"clave":"GHLP-…","punto":"uuid-del-punto"}
+{"clave":"LIC-…","punto":"uuid-del-punto"}
 ```
 
 `punto` acepta el **id del punto** o la **huella**. libera el asiento y responde
@@ -326,7 +326,7 @@ huella).
 ### POST /v1/estado
 
 ```json
-{"clave":"GHLP-…"}
+{"clave":"LIC-…"}
 ```
 
 ```json
@@ -371,7 +371,7 @@ Cuerpo:
 Respuesta:
 
 ```json
-{"ok":true,"clave":"GHLP-XXXX-XXXX-XXXX-XXXX"}
+{"ok":true,"clave":"LIC-XXXX-XXXX-XXXX-XXXX"}
 ```
 
 Errores: `401 {"ok":false,"error":"hmac"}` (firma, formato o ventana mal) y
@@ -425,17 +425,17 @@ Sin token o con token incorrecto: `401 {"ok":false,"error":"admin"}`.
   `activaciones_7d` = puntos creados en los últimos 7 días;
   `ventas_30d` = licencias con `compra_id` creadas en los últimos 30 días.
 
-`id_o_clave` acepta el id de la licencia o la clave con formato GHLP-… (se normaliza
+`id_o_clave` acepta el id de la licencia o la clave con formato LIC-… (se normaliza
 igual que en `activar`).
 
 ---
 
 ## La clave de licencia
 
-- Formato: `GHLP-` + 4 grupos de 4 caracteres en base32 **sin 0, 1, I ni O**
+- Formato: `LIC-` + 4 grupos de 4 caracteres en base32 **sin 0, 1, I ni O**
   (alfabeto `ABCDEFGHJKLMNPQRSTUVWXYZ23456789`). 16 caracteres = 80 bits de entropía.
 - Normalización para comparar: **minúsculas y fuera todo lo que no sea `[a-z0-9]`**.
-  El prefijo `ghlp` se queda dentro del hash. En Python:
+  El prefijo `lic` se queda dentro del hash. En Python:
 
 ```python
 import hashlib, re
@@ -556,13 +556,13 @@ Con `wrangler d1 execute`:
 
 ```bash
 # Ver licencias (sin claves, solo hashes)
-wrangler d1 execute ghlpro-licen --remote --command "SELECT id, email, max_puntos, activa, creada FROM licencias ORDER BY creada DESC LIMIT 20;"
+wrangler d1 execute licencias --remote --command "SELECT id, email, max_puntos, activa, creada FROM licencias ORDER BY creada DESC LIMIT 20;"
 
 # Puntos activos de una licencia
-wrangler d1 execute ghlpro-licen --remote --command "SELECT id, cliente, so, creada, visto FROM puntos WHERE licencia_id = 'UUID' AND liberado = 0;"
+wrangler d1 execute licencias --remote --command "SELECT id, cliente, so, creada, visto FROM puntos WHERE licencia_id = 'UUID' AND liberado = 0;"
 
 # Últimos eventos
-wrangler d1 execute ghlpro-licen --remote --command "SELECT tipo, ts, detalle FROM eventos ORDER BY ts DESC LIMIT 20;"
+wrangler d1 execute licencias --remote --command "SELECT tipo, ts, detalle FROM eventos ORDER BY ts DESC LIMIT 20;"
 ```
 
 CLI de administración:
@@ -571,7 +571,7 @@ CLI de administración:
 node scripts/admin.mjs listar
 node scripts/admin.mjs buscar --email cliente@ejemplo.com
 node scripts/admin.mjs liberar --id UUID
-node scripts/admin.mjs liberar --clave GHLP-XXXX-XXXX-XXXX-XXXX --huella <huella>
+node scripts/admin.mjs liberar --clave LIC-XXXX-XXXX-XXXX-XXXX --huella <huella>
 node scripts/admin.mjs revocar --id UUID
 node scripts/admin.mjs estadisticas
 ```
@@ -610,14 +610,14 @@ desplegado lo compila wrangler; Node solo se usa para las pruebas locales.
 
 Esto no se puede hacer desde el repositorio:
 
-1. Crear la base D1 (`wrangler d1 create ghlpro-licen`) y pegar el
+1. Crear la base D1 (`wrangler d1 create licencias`) y pegar el
    `database_id` real en `wrangler.toml`.
 2. Aplicar `schema.sql` (base nueva) o `migraciones/001-prueba.sql` (base existente).
 3. Generar el par Ed25519 y cargar los **cuatro** secretos con
    `wrangler secret put`.
 4. `wrangler deploy` y anotar la URL.
 5. Emitir la primera licencia con `scripts/admin.mjs`.
-6. Pegar `PUBLIC_KEY_B64` en `src/ghlpro_licen_mcp/licencia/firma.py` y
+6. Pegar `PUBLIC_KEY_B64` en `paquete/src/plantilla/licencia.py` y
    publicar el paquete Python.
 7. Probar con una instalación real: activar, comprobar el token sin conexión, liberar y
    volver a activar.
@@ -631,5 +631,5 @@ Esto no se puede hacer desde el repositorio:
 - **Cambiar el contrato**: cualquier cambio en el payload o en las rutas rompe el paquete
   Python. El payload está congelado en `firma.ts` con comentarios; no reordenar
   claves.
-- **Borrar una base de pruebas**: `wrangler d1 delete ghlpro-licen` (borra también
+- **Borrar una base de pruebas**: `wrangler d1 delete licencias` (borra también
   todas las licencias emitidas).
