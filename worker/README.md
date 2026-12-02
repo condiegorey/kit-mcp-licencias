@@ -135,6 +135,7 @@ Imprime:
 - `SIGNING_KEY_HEX=…` — la **semilla privada** (32 bytes en hex). Es un secreto.
 - `PUBLIC_KEY_B64=…` — la **clave pública** (32 bytes en base64). Va en Python.
 - `PUBLIC_KEY_B64URL=…` — la misma, en base64url, por si se necesita.
+- `PUBLIC_KEY_HEX=…` — la misma en hexadecimal; es la que usa `paquete/` en este repositorio.
 
 El script **no escribe nada a disco** y comprueba que el par firma y verifica antes de
 imprimirlo. Guarda la semilla en un gestor de contraseñas. Si se pierde, no se pueden
@@ -224,7 +225,7 @@ En `paquete/src/plantilla/licencia.py`, sustituye la constante vacía por la
 clave que imprimió el paso 4:
 
 ```python
-PUBLIC_KEY_B64 = "…el valor de PUBLIC_KEY_B64…"
+CLAVE_PUBLICA_HEX = "…el valor de PUBLIC_KEY_HEX…"
 ```
 
 Esa constante (32 bytes) es lo único que el paquete necesita para verificar tokens sin

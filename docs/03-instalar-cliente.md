@@ -14,6 +14,14 @@ uvx --refresh mi-mcp@latest licencia activar
 
 Pide la clave (`LIC-...`). Al terminar dice puntos usados, libres y dias restantes.
 
+Para usar el MCP desde Codex, Cursor u otra IA, define el cliente antes de activar y
+usa el mismo valor al arrancar el servidor. Por ejemplo, en Codex:
+
+```powershell
+$env:LICENCIA_CLIENTE="codex"
+uvx --refresh mi-mcp@latest licencia activar
+```
+
 ## 3. Anadir el MCP a su IA
 
 Claude Code:
@@ -29,7 +37,8 @@ Claude Desktop (`claude_desktop_config.json`) y equivalentes:
   "mcpServers": {
     "mi-mcp": {
       "command": "uvx",
-      "args": ["mi-mcp@latest"]
+      "args": ["mi-mcp@latest"],
+      "env": { "LICENCIA_CLIENTE": "codex" }
     }
   }
 }
@@ -45,6 +54,6 @@ Cerrar y abrir la app.
 ## Los 3 puntos
 
 - Se gastan por instalacion de IA (Claude y Codex en el mismo PC son 2).
-- Mover un punto: `licencia liberar <punto>` y `licencia activar` en el nuevo equipo.
+- Mover un punto: el administrador ejecuta `scripts/emitir-licencia.ps1 -Accion liberar -IdOClave "LIC-..."`; luego se activa en el equipo nuevo.
 - Permanente no caduca; prueba bloquea al vencer.
 

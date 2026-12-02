@@ -8,7 +8,7 @@
 | Cliente | `401 clave` | Clave mal copiada | Copiarla entera |
 | Cliente | `403 revocada` | Licencia revocada | Emitir otra |
 | Cliente | `403 vencida` | Prueba caducada | Permanente o prueba nueva |
-| Cliente | `409 limite` | 3 puntos ocupados | `licencia liberar` |
+| Cliente | `409 limite` | 3 puntos ocupados | El administrador ejecuta `emitir-licencia.ps1 -Accion liberar -IdOClave "LIC-..."` |
 | Cliente | No arranca | `uvx` o config mal | `uvx --version`, revisar bloque |
 | Cliente | Version vieja | Cache de `uvx` | `--refresh` |
 

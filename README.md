@@ -26,13 +26,13 @@ kit-mcp-licencias/
 - **Candado sin red**: el token se verifica con Ed25519; no hay heartbeat ni validacion periodica.
 - **3 puntos por licencia**: un punto es una instalacion de IA (Claude, Codex, Cursor...).
 - **Permanente o prueba**: `dias = 0` no caduca; `dias > 0` cuenta desde el primer uso.
-- **Comandos de licencia**: `licencia activar`, `estado`, `puntos`, `liberar`.
+- **Comandos de licencia**: `licencia activar`, `estado` y `puntos`.
 - **Servidor de licencias**: emitir, listar, buscar, revocar, liberar y estadisticas.
 - **Pruebas del candado**: firma valida, manipulacion rechazada, caducidad.
 
 ## Paso a paso ordenado (el documento maestro)
 
-Todo el proceso, **en orden y con una verificacion en cada paso**: [PASOS.md](./PASOS.md). Esta escrito para que lo siga una persona y para que una IA lo ejecute (ver [INSTALAR.md](./INSTALAR.md)).
+Todo el proceso, **en orden y con una verificacion en cada paso**: [PLAN-DE-INSTALACION.md](./PLAN-DE-INSTALACION.md). Es el documento maestro para el cliente y para la IA instaladora. `PASOS.md` conserva el detalle de la plantilla.
 
 ## Empezar en 10 minutos
 
@@ -50,6 +50,8 @@ Todo el proceso, **en orden y con una verificacion en cada paso**: [PASOS.md](./
 - [03 · Instalar en el cliente](./docs/03-instalar-cliente.md)
 - [04 · Errores y checklist](./docs/04-errores-y-checklist.md)
 - [Licencia de uso](./LICENCIA.md)
+- [Plan de instalacion y recuperacion](./PLAN-DE-INSTALACION.md)
+- [Mini curso: crea tu MCP propio](./MINI-CURSO-MCP-PROPIO.md)
 
 ## Lo que NO trae
 

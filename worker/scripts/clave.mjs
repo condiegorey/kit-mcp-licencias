@@ -27,6 +27,7 @@ if (!(await ed.verifyAsync(firma, mensaje, publica))) {
 const semillaHex = Buffer.from(semilla).toString("hex");
 const publicaBase64 = Buffer.from(publica).toString("base64");
 const publicaBase64url = Buffer.from(publica).toString("base64url");
+const publicaHex = Buffer.from(publica).toString("hex");
 
 console.log("");
 console.log("Par Ed25519 generado. No se ha escrito nada a disco.");
@@ -37,12 +38,14 @@ console.log("   y pega esta línea cuando la pida:");
 console.log("");
 console.log("SIGNING_KEY_HEX=" + semillaHex);
 console.log("");
-console.log("2) CLAVE PÚBLICA. Pégala en paquete/src/plantilla/licencia.py:");
+console.log("2) CLAVE PÚBLICA. Usa el formato que pida tu paquete Python:");
 console.log("");
-console.log('PUBLIC_KEY_B64 = "' + publicaBase64 + '"');
+console.log('CLAVE_PUBLICA_HEX = "' + publicaHex + '"  (plantilla paquete/)');
+console.log('PUBLIC_KEY_B64 = "' + publicaBase64 + '"  (MCP completo entregado)');
 console.log("");
 console.log("   La misma clave en base64url, por si el paquete Python la usa así:");
 console.log('PUBLIC_KEY_B64URL = "' + publicaBase64url + '"');
+console.log('PUBLIC_KEY_HEX = "' + publicaHex + '"');
 console.log("");
 console.log("3) Comprobación interna: firma y verificación de prueba -> OK");
 console.log("");

@@ -64,11 +64,13 @@ Aplica el esquema y carga los secretos:
 npx wrangler d1 execute licencias --remote --file schema.sql
 npx wrangler secret put ADMIN_TOKEN
 npx wrangler secret put SIGNING_KEY_HEX
+npx wrangler secret put COMPRAS_HMAC_SECRET
 npx wrangler secret put CLAVE_CIFRADO_KEY
 ```
 
 - `ADMIN_TOKEN`: una cadena larga aleatoria que te inventes (solo la usas tu para emitir).
 - `SIGNING_KEY_HEX`: la SEMILLA del paso 2.
+- `COMPRAS_HMAC_SECRET`: una cadena larga aleatoria para firmar compras automaticas.
 - `CLAVE_CIFRADO_KEY`: otra cadena de 64 hex (`python -c "import secrets;print(secrets.token_hex(32))"`).
 
 Despliega:
@@ -160,7 +162,7 @@ claude mcp add mi-agente-mcp -- uvx mi-agente-mcp@latest
 1. En otra carpeta vacia: `$env:LICENCIA_DIR="$env:TEMP\prueba-2"` y `licencia activar` con la misma clave. Debe dar 2 de 3.
 2. Repite con `prueba-3`: 3 de 3.
 3. Una cuarta: debe fallar con `limite` y decir que los 3 puntos estan ocupados.
-4. `licencia liberar <punto>` (te lo lista `licencia estado`) y vuelve a intentar: debe entrar.
+4. Como administrador, libera los puntos con `scripts/emitir-licencia.ps1 -Api "https://..." -Accion liberar -IdOClave "LIC-..."`; despues vuelve a intentar la cuarta activacion.
 
 **Verificacion:** la cuarta activacion falla y tras liberar vuelve a funcionar.
 

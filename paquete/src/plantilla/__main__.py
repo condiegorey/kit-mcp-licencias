@@ -13,9 +13,15 @@ Para tu producto: cambia el nombre de la herramienta y su cuerpo. El candado
 
 from __future__ import annotations
 
+import os
 import sys
 
 from .licencia import APP, SinLicencia, activar, estado, exigir
+
+
+def _cliente() -> str:
+    """Identifica la IA de esta instalacion; Claude conserva compatibilidad."""
+    return (os.environ.get("LICENCIA_CLIENTE") or "claude").strip().lower() or "claude"
 
 
 def _cli_licencia(argumentos: list[str]) -> int:
@@ -23,7 +29,7 @@ def _cli_licencia(argumentos: list[str]) -> int:
     if orden == "activar":
         clave = argumentos[1] if len(argumentos) > 1 else input("Clave de licencia: ").strip()
         try:
-            lic = activar(clave, cliente="claude")
+            lic = activar(clave, cliente=_cliente())
         except SinLicencia as e:
             print("No se pudo activar: " + str(e))
             return 1
@@ -31,7 +37,7 @@ def _cli_licencia(argumentos: list[str]) -> int:
         return 0
     if orden in ("estado", "puntos"):
         try:
-            lic = estado()
+            lic = estado(_cliente())
         except SinLicencia as e:
             print(str(e))
             return 1
@@ -55,7 +61,7 @@ def _servidor() -> None:
     def saludar(nombre: str = "mundo") -> str:
         """Herramienta de ejemplo. Sustituyela por la tuya."""
         try:
-            lic = exigir("claude")
+            lic = exigir(_cliente())
         except SinLicencia as e:
             return str(e)
         return "Hola " + nombre + ". Licencia " + lic.tipo + ", puntos 1 de " + str(lic.max) + "."
