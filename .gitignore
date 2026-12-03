@@ -7,6 +7,12 @@ build/
 *.egg-info/
 .env
 .env.local
+semilla privada.env
+clave publica.env
+secretos-worker.env
+.pypi-token
+semilla-licencias.env
+clave-publica-licencias.env
 .tokens.env
 .wrangler/
 worker/node_modules/

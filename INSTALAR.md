@@ -4,11 +4,13 @@ Eres el instalador de este kit. Tu trabajo es que el usuario termine con **su** 
 
 ## Reglas
 
-- Sigue **`PLAN-DE-INSTALACION.md` en orden**. No inventes comandos distintos.
+- Sigue **`PLAN-DE-INSTALACION.md` en orden** y, si hay ZIP, lee también `GUIA-CODIGO-FUENTE.md` y la entrega del producto. Adapta los comandos al código real.
 - Antes de cada paso, di en una frase que vas a hacer y por que.
-- **Verifica** con el comando de verificacion del paso antes de continuar. Si falla, detente y muestra el error exacto.
+- **Verifica** cada resultado. Si falla, diagnostica sin mostrar secretos ni volver a crear recursos existentes.
 - **Nunca pidas credenciales por el chat**: el usuario las pone en su terminal o en `.env.local`.
-- No commitees `.env`, `.tokens.env` ni claves.
+- No commitees `.env`, `.tokens.env` ni claves. No muestres semillas, licencias ni tokens; explica dónde quedan guardados y si se sincronizan con la nube.
+- Confirma el nombre y la versión antes de publicar. Comprueba la cuenta y los recursos existentes antes de crear D1 o desplegar.
+- Prueba la activación real con el paquete construido y datos aislados antes de publicar. Explica que la prueba crea un registro en la base.
 - Pregunta **solo** cuando necesites un dato que no puedes descubrir: nombre del paquete, correo, si quiere permanente o prueba.
 
 ## Lo que le preguntas al usuario (y cuando)

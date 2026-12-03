@@ -16,6 +16,7 @@ cuentas y capaz de emitir y administrar sus propias licencias.
 
 Identifica primero el ZIP entregado. Su MCP completo no es `paquete/`: esa carpeta
 es solo una plantilla de ejemplo. Examina el README y el CLI del ZIP antes de ejecutar.
+Para instrucciones detalladas y diferencias entre ambos, consulta `GUIA-CODIGO-FUENTE.md`.
 
 - No avances si el criterio de salida del paso actual no se cumple.
 - La IA ejecuta comprobaciones, explica los errores y propone la reparacion.
@@ -111,6 +112,10 @@ acceso autorizado a la cuenta o subcuenta de GoHighLevel que usara el MCP.
 python scripts/generar-claves-licencia.py
 ```
 
+Este comando no guarda las claves: hay que copiar ambas de la misma ejecución.
+Para guardarlas sin imprimirlas, usa `--directorio` como se explica en
+`GUIA-CODIGO-FUENTE.md`; no sobrescribe archivos existentes.
+
 En macOS usa `python3` en lugar de `python`.
 
 **El cliente hace:** guarda la `SEMILLA` en un gestor de contrasenas. La clave publica
@@ -127,6 +132,9 @@ migracion.
 
 **La IA hace:** guia estos comandos dentro de `worker/`, verifica cada resultado y
 registra la URL final del Worker:
+
+Antes de crear recursos, verifica la cuenta y los nombres existentes. Si ya existe
+la base o el Worker, no los reemplaces ni vuelvas a crearlos sin autorización.
 
 ```powershell
 npm install
@@ -155,6 +163,8 @@ devuelve `ok: true`.
 
 En macOS: `curl -fsS https://TU-WORKER.workers.dev/v1/salud`. Esta ruta solo
 confirma que el proceso responde; no valida la base ni los secretos.
+Comprueba también una lectura administrativa autenticada y la conexión a D1, sin
+exponer el token. Revisa el Worker incluido en el producto para la prueba adecuada.
 
 Despues del despliegue:
 
@@ -199,6 +209,11 @@ en su propia terminal como `UV_PUBLISH_TOKEN`.
 
 **La IA hace:** ejecuta la compilacion y publicacion, y verifica que la version servida
 por PyPI coincide con la configurada.
+
+Antes de publicar, prueba el paquete construido con una licencia temporal y datos
+aislados. Esto crea un registro de prueba en D1; identifícalo. Confirma nombre,
+versión y cuenta. Para un proyecto nuevo puede hacer falta un token de cuenta en la
+primera publicación; después crea uno limitado al proyecto y revoca el amplio.
 
 ```powershell
 uv build

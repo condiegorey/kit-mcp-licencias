@@ -1,6 +1,6 @@
 # Paso a paso: montar tu ecosistema de licencias
 
-Documento maestro. Se hace **en este orden** y no se pasa al siguiente paso hasta que la verificacion del actual diga que esta bien. Al final tienes: tu paquete en PyPI, tu servidor de licencias y tus clientes activando con tus claves. **Nada depende de nadie mas.**
+Guía histórica de la plantilla. Para una instalación actual, sigue **`PLAN-DE-INSTALACION.md`** y, si recibiste un ZIP con un producto completo, **`GUIA-CODIGO-FUENTE.md`**. Las carpetas y comandos de esta guía se refieren a la plantilla y pueden no coincidir con el producto entregado.
 
 ## Lo que vas a crear
 
@@ -19,7 +19,7 @@ El ecosistema esta montado cuando, en un equipo limpio, `uvx --refresh TU-PAQUET
 
 ## Paso 1 · Cuentas (10 minutos)
 
-1. **PyPI**: https://pypi.org, crear cuenta, verificar el correo. Luego Account, API tokens, Add API token: nombre `publicar`, scope **proyecto** (no lo dejes en toda la cuenta). Copia el token (`pypi-...`).
+1. **PyPI**: https://pypi.org, crear cuenta y verificar el correo. Para un proyecto nuevo puede hacer falta un token de cuenta para la primera publicación; después crea uno limitado al proyecto y revoca el de cuenta si ya no lo necesitas. Nunca muestres el token.
 2. **Cloudflare**: https://dash.cloudflare.com, crear cuenta. No hace falta dominio.
 3. **Node 20+** y **uv** en tu equipo: `winget install OpenJS.NodeJS.LTS` y `winget install astral-sh.uv`. Python 3.10+ (el del sistema suele valer).
 

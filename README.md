@@ -34,6 +34,8 @@ kit-mcp-licencias/
 
 Todo el proceso, **en orden y con una verificacion en cada paso**: [PLAN-DE-INSTALACION.md](./PLAN-DE-INSTALACION.md). Es el documento maestro para el cliente y para la IA instaladora. `PASOS.md` conserva el detalle de la plantilla.
 
+Si recibiste un ZIP con el producto completo, empieza por [GUIA-CODIGO-FUENTE.md](./GUIA-CODIGO-FUENTE.md): `paquete/` es un ejemplo, no el producto del ZIP.
+
 ## Empezar en 10 minutos
 
 1. `python scripts/generar-claves-licencia.py` (te da la semilla y la clave publica).
